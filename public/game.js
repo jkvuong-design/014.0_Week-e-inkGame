@@ -24,13 +24,13 @@ const ALLOWED_CENTS_ENDINGS = [
 const IS_HOST = new URLSearchParams(window.location.search).get("host") === "1";
 
 const FALLBACK_GROCERY_ITEMS = [
-  { name: "APPLES", price: "$2.99", category: "Fruit", color: "Red", matches: ["apple", "apples"] },
-  { name: "BANANAS", price: "$0.79", category: "Fruit", color: "Yellow", matches: ["banana", "bananas"] },
-  { name: "MILK", price: "$4.59", category: "Dairy", color: "White", matches: ["milk"] },
-  { name: "BREAD", price: "$3.29", category: "Bakery", color: "Golden Brown", matches: ["bread", "loaf"] },
-  { name: "CARROTS", price: "$1.79", category: "Vegetable", color: "Orange", matches: ["carrot", "carrots"] },
-  { name: "ORANGES", price: "$2.29", category: "Fruit", color: "Orange", matches: ["orange", "oranges"] },
-  { name: "EGGS", price: "$3.99", category: "Dairy", color: "Brown", matches: ["egg", "eggs", "carton"] }
+  { name: "APPLES", price: "$3.99", category: "Fruit", color: "Red", matches: ["apple", "apples"] },
+  { name: "BANANAS", price: "$1.49", category: "Fruit", color: "Yellow", matches: ["banana", "bananas"] },
+  { name: "MILK", price: "$4.79", category: "Dairy", color: "White", matches: ["milk"] },
+  { name: "BREAD", price: "$3.49", category: "Bakery", color: "Golden Brown", matches: ["bread", "loaf"] },
+  { name: "CARROTS", price: "$2.29", category: "Vegetable", color: "Orange", matches: ["carrot", "carrots"] },
+  { name: "ORANGES", price: "$4.29", category: "Fruit", color: "Orange", matches: ["orange", "oranges"] },
+  { name: "EGGS", price: "$5.49", category: "Dairy", color: "Brown", matches: ["egg", "eggs", "carton"] }
 ];
 
 let groceryItems = [...FALLBACK_GROCERY_ITEMS];
@@ -331,13 +331,13 @@ function getRoundPolarityMode(rNum) {
   return Number(rNum) % 2 === 0 ? "LIGHT" : "DARK";
 }
 
-function sendEInkRoundUpdate(rNum, categoryText) {
+function sendEInkRoundUpdate(rNum, itemNameText) {
   if (!IS_HOST || !bridgeSocket) return false;
-  const cleanCategory = String(categoryText || "").trim();
-  if (!cleanCategory) return false;
+  const cleanName = String(itemNameText || "").trim();
+  if (!cleanName) return false;
 
   const mode = getRoundPolarityMode(rNum);
-  const payload = `FLASH_WHITE|MODE:${mode}|${cleanCategory}\n`;
+  const payload = `FLASH_WHITE|MODE:${mode}|${cleanName}\n`;
 
   if (bridgeSocket.readyState === WebSocket.OPEN) {
     bridgeSocket.send(payload);
@@ -618,7 +618,7 @@ function startRoundClock(item) {
   const dollarHint = getDollarHintForItem(item);
   feedbackText = `Round ${roundNumber}: Hint at 25s, next round at ${durationSec}s.`;
 
-  sendEInkRoundUpdate(roundNumber, item.category);
+  sendEInkRoundUpdate(roundNumber, item.name);
   renderState();
   broadcastState();
 
@@ -927,54 +927,3 @@ relaySocket.addEventListener("message", (event) => {
   }
 
   if (msg.type === "player_count" && typeof msg.count === "number") {
-    connectedPlayers = msg.count;
-    if (IS_HOST) {
-      tryBeginActiveRound();
-      broadcastState();
-    } else {
-      renderState();
-    }
-  } else if (IS_HOST && msg.type === "player_guess") {
-    evaluateGuess(msg.name, msg.guess);
-  } else if (!IS_HOST && msg.type === "state_sync" && msg.state) {
-    applyRemoteState(msg.state);
-  }
-});
-
-if (IS_HOST && bridgeSocket) {
-  bridgeSocket.addEventListener("open", () => {
-    renderState();
-    broadcastState();
-  });
-
-  bridgeSocket.addEventListener("error", () => {
-    renderState();
-  });
-}
-
-if (guessInputEl) {
-  guessInputEl.addEventListener("input", handlePriceInput);
-  guessInputEl.addEventListener("paste", () => {
-    setTimeout(handlePriceInput, 0);
-  });
-  guessInputEl.addEventListener("blur", handlePriceBlur);
-  guessInputEl.addEventListener("keydown", (event) => {
-    if (event.key === "Enter") submitGuessFromUi();
-  });
-}
-
-if (guessBtnEl) {
-  guessBtnEl.addEventListener("click", submitGuessFromUi);
-}
-
-if (restartBtnEl) {
-  restartBtnEl.addEventListener("click", resetGame);
-}
-
-async function initGame() {
-  await loadGroceryItems();
-  await refreshCameraList(true);
-  renderState();
-}
-
-initGame();
