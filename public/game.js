@@ -1,4 +1,4 @@
-const MAX_ROUNDS = 7;
+const MAX_ROUNDS = 5;
 const MIN_PLAYERS = 2; // Host counts as 1 player; at least 2 total required
 const HINT_AT_ELAPSED_SEC = 25;
 const ROUND_DURATION_SEC_FIRST = 45;
