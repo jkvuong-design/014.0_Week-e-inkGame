@@ -1,4 +1,4 @@
-const MAX_ROUNDS = 5;
+const MAX_ROUNDS = 7;
 const MIN_PLAYERS = 2; // Host counts as 1 player; at least 2 total required
 const HINT_AT_ELAPSED_SEC = 25;
 const ROUND_DURATION_SEC_FIRST = 45;
@@ -927,3 +927,54 @@ relaySocket.addEventListener("message", (event) => {
   }
 
   if (msg.type === "player_count" && typeof msg.count === "number") {
+    connectedPlayers = msg.count;
+    if (IS_HOST) {
+      tryBeginActiveRound();
+      broadcastState();
+    } else {
+      renderState();
+    }
+  } else if (IS_HOST && msg.type === "player_guess") {
+    evaluateGuess(msg.name, msg.guess);
+  } else if (!IS_HOST && msg.type === "state_sync" && msg.state) {
+    applyRemoteState(msg.state);
+  }
+});
+
+if (IS_HOST && bridgeSocket) {
+  bridgeSocket.addEventListener("open", () => {
+    renderState();
+    broadcastState();
+  });
+
+  bridgeSocket.addEventListener("error", () => {
+    renderState();
+  });
+}
+
+if (guessInputEl) {
+  guessInputEl.addEventListener("input", handlePriceInput);
+  guessInputEl.addEventListener("paste", () => {
+    setTimeout(handlePriceInput, 0);
+  });
+  guessInputEl.addEventListener("blur", handlePriceBlur);
+  guessInputEl.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") submitGuessFromUi();
+  });
+}
+
+if (guessBtnEl) {
+  guessBtnEl.addEventListener("click", submitGuessFromUi);
+}
+
+if (restartBtnEl) {
+  restartBtnEl.addEventListener("click", resetGame);
+}
+
+async function initGame() {
+  await loadGroceryItems();
+  await refreshCameraList(true);
+  renderState();
+}
+
+initGame();
