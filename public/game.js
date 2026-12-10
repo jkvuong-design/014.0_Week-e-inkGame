@@ -24,13 +24,13 @@ const ALLOWED_CENTS_ENDINGS = [
 const IS_HOST = new URLSearchParams(window.location.search).get("host") === "1";
 
 const FALLBACK_GROCERY_ITEMS = [
-  { name: "APPLES", price: "$3.99", category: "Fruit", color: "Red", matches: ["apple", "apples"] },
-  { name: "BANANAS", price: "$1.49", category: "Fruit", color: "Yellow", matches: ["banana", "bananas"] },
-  { name: "MILK", price: "$4.79", category: "Dairy", color: "White", matches: ["milk"] },
-  { name: "BREAD", price: "$3.49", category: "Bakery", color: "Golden Brown", matches: ["bread", "loaf"] },
-  { name: "CARROTS", price: "$2.29", category: "Vegetable", color: "Orange", matches: ["carrot", "carrots"] },
-  { name: "ORANGES", price: "$4.29", category: "Fruit", color: "Orange", matches: ["orange", "oranges"] },
-  { name: "EGGS", price: "$5.49", category: "Dairy", color: "Brown", matches: ["egg", "eggs", "carton"] }
+  { name: "APPLES", price: "$2.99", category: "Fruit", color: "Red", matches: ["apple", "apples"] },
+  { name: "BANANAS", price: "$0.79", category: "Fruit", color: "Yellow", matches: ["banana", "bananas"] },
+  { name: "MILK", price: "$4.59", category: "Dairy", color: "White", matches: ["milk"] },
+  { name: "BREAD", price: "$3.29", category: "Bakery", color: "Golden Brown", matches: ["bread", "loaf"] },
+  { name: "CARROTS", price: "$1.79", category: "Vegetable", color: "Orange", matches: ["carrot", "carrots"] },
+  { name: "ORANGES", price: "$2.29", category: "Fruit", color: "Orange", matches: ["orange", "oranges"] },
+  { name: "EGGS", price: "$3.99", category: "Dairy", color: "Brown", matches: ["egg", "eggs", "carton"] }
 ];
 
 let groceryItems = [...FALLBACK_GROCERY_ITEMS];
