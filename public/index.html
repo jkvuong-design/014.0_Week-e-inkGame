@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🍎 Grocery Price Guessing Game</title>
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <main class="card">
+    <section class="zoom-feed-box" aria-label="External Camera Feed">
+      <div class="zoom-feed-header">
+        <span class="zoom-feed-badge">External Camera</span>
+        <span id="cameraStatus" class="zoom-feed-status">Camera idle</span>
+      </div>
+
+      <div class="controls" style="margin-bottom: 10px;">
+        <select id="cameraSelect" aria-label="Select external camera">
+          <option value="">Default camera</option>
+        </select>
+        <button id="startCameraBtn" type="button">Start Camera</button>
+        <button id="stopCameraBtn" type="button" disabled>Stop Camera</button>
+      </div>
+
+      <div class="zoom-feed-stage">
+        <video id="zoomFeedVideo" class="zoom-feed-video" autoplay playsinline muted></video>
+        <div id="zoomFeedPlaceholder" class="zoom-feed-placeholder">
+          <span>External camera feed is off</span>
+          <small>Choose your external camera above and click Start Camera.</small>
+        </div>
+      </div>
+    </section>
+
+    <div class="top-bar">
+      <div>
+        <h1 class="title">Grocery Price Guessing Game</h1>
+        <p id="status" class="status">Relay: Connecting...</p>
+      </div>
+
+      <div class="top-badges">
+        <span class="round-pill">
+          Round <span id="roundNum">1</span> / <span id="maxRoundsLabel">7</span>
+        </span>
+        <span id="playerCountPill" class="player-count-pill hidden">
+          <span id="playerCountText">1 player connected (need 2+)</span>
+        </span>
+        <span id="timerPill" class="timer-pill">
+          <span id="secondsLeft">45</span>s
+        </span>
+      </div>
+    </div>
+
+    <div id="hintBanner" class="hint-banner">
+      <strong id="hintText">$X.XX</strong>
+    </div>
+
+    <div id="centerReveal" class="center-reveal">
+      <div class="label">Grocery Item</div>
+      <div id="centerItemName" class="item-name">APPLES</div>
+    </div>
+
+    <div class="controls">
+      <input id="playerName" type="text" placeholder="Your name" maxlength="30" />
+      <input id="guessInput" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" placeholder="Guess price in numbers (e.g. 399)" disabled />
+      <button id="guessBtn" type="button" disabled>Submit Guess</button>
+      <button id="restartBtn" class="restart-btn hidden" type="button">Play Again (7 Rounds)</button>
+    </div>
+
+    <p id="snapPreview" class="snap-preview"></p>
+    <p id="feedback" class="feedback">Press OK on the rules to begin. Need at least 2 players (host counts as 1).</p>
+
+    <section class="history-section">
+      <h2 class="section-heading">Guess History</h2>
+      <ul id="historyList" class="history-list"></ul>
+    </section>
+
+    <section id="summaryBox" class="summary-box">
+      <p id="summaryText" class="summary-text"></p>
+    </section>
+  </main>
+
+  <footer class="card-footer">
+    <a id="aboutLink" class="about-link" href="/about">ABOUT THE PROJECT</a>
+  </footer>
+
+  <div id="instructionModal" class="rules-overlay">
+    <div class="rules-box">
+      <h2 class="rules-title">How to Play</h2>
+      <ol class="rules-list">
+        <li>7 rounds total (45s Round 1, 35s Rounds 2-7), with a price hint (like $7.5X) at 25 seconds.</li>
+        <li>Enter numbers only up to $11.00 (prices snap to valid cent endings).</li>
+        <li>At least 2 connected players are needed to start the round clock.</li>
+      </ol>
+      <button id="okRulesBtn" class="rules-ok-btn" type="button">OK</button>
+    </div>
+  </div>
+
+  <script src="./game.js"></script>
+</body>
+</html>

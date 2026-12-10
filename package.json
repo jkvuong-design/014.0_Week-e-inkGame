@@ -1,0 +1,13 @@
+{
+  "name": "grocery price game",
+  "version": "1.0.0",
+  "description": "a  price guessing game with jan's local ESP32 e-ink display",
+  "author": "janice vuong",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}

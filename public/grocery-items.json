@@ -1,0 +1,19 @@
+[
+  { "name": "APPLES", "price": "$3.99", "category": "Fruit", "color": "Red", "matches": ["apple", "apples"] },
+  { "name": "BANANAS", "price": "$1.49", "category": "Fruit", "color": "Yellow", "matches": ["banana", "bananas"] },
+  { "name": "MILK", "price": "$4.79", "category": "Dairy", "color": "White", "matches": ["milk"] },
+  { "name": "BREAD", "price": "$3.49", "category": "Bakery", "color": "Golden Brown", "matches": ["bread", "loaf"] },
+  { "name": "CARROTS", "price": "$2.29", "category": "Vegetable", "color": "Orange", "matches": ["carrot", "carrots"] },
+  { "name": "ORANGES", "price": "$4.29", "category": "Fruit", "color": "Orange", "matches": ["orange", "oranges"] },
+  { "name": "EGGS", "price": "$5.49", "category": "Dairy", "color": "Brown", "matches": ["egg", "eggs", "carton"] },
+  { "name": "STRAWBERRIES", "price": "$4.99", "category": "Fruit", "color": "Red", "matches": ["strawberry", "strawberries", "berries"] },
+  { "name": "CHEESE", "price": "$5.99", "category": "Dairy", "color": "Yellow", "matches": ["cheese", "cheddar"] },
+  { "name": "CROISSANTS", "price": "$4.50", "category": "Bakery", "color": "Golden Brown", "matches": ["croissant", "croissants", "pastry"] },
+  { "name": "BROCCOLI", "price": "$2.79", "category": "Vegetable", "color": "Green", "matches": ["broccoli", "crown"] },
+  { "name": "YOGURT", "price": "$1.29", "category": "Dairy", "color": "White", "matches": ["yogurt", "cup"] },
+  { "name": "BAGELS", "price": "$3.99", "category": "Bakery", "color": "Light Brown", "matches": ["bagel", "bagels"] },
+  { "name": "POTATOES", "price": "$3.49", "category": "Vegetable", "color": "Tan", "matches": ["potato", "potatoes", "bag"] },
+  { "name": "LEMONS", "price": "$2.99", "category": "Fruit", "color": "Yellow", "matches": ["lemon", "lemons"] },
+  { "name": "BUTTER", "price": "$4.99", "category": "Dairy", "color": "Pale Yellow", "matches": ["butter", "sticks"] },
+  { "name": "MUFFINS", "price": "$4.79", "category": "Bakery", "color": "Golden", "matches": ["muffin", "muffins"] }
+]
